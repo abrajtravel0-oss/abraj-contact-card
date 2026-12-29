@@ -19,13 +19,15 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1c3
 .rule{height:1px;width:112px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
 .tag{font-size:14px;color:var(--muted);text-align:center;margin:0 0 20px}
 .actions{display:grid;gap:11px;position:relative}
-a.btn{min-height:58px;border:1px solid rgba(201,164,92,.34);border-radius:15px;padding:12px 16px;display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.045);transition:.18s}
-a.btn:hover{transform:translateY(-2px);background:rgba(201,164,92,.10);border-color:var(--gold)}
+a.btn,.share-btn{min-height:58px;border:1px solid rgba(201,164,92,.34);border-radius:15px;padding:12px 16px;display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.045);transition:.18s;font-family:inherit;width:100%;cursor:pointer}
+a.btn:hover,.share-btn:hover{transform:translateY(-2px);background:rgba(201,164,92,.10);border-color:var(--gold)}
 .ico{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:rgba(201,164,92,.13);color:var(--gold);font-size:18px;flex:0 0 35px}
-.btn strong{display:block;font-size:14px;font-weight:700}
+.btn strong,.share-btn strong{display:block;font-size:14px;font-weight:700}
 .btn small{display:block;color:var(--muted);font-size:11px;margin-top:4px;direction:ltr;text-align:right}
 a.save{background:linear-gradient(110deg,#d8b875,#b58b45);color:#142333;border:0;justify-content:center;font-weight:bold;margin-top:5px}
 a.save .ico{background:rgba(11,27,43,.12);color:#142333}
+.share-btn{background:linear-gradient(110deg,#d8b875,#b58b45);color:#142333;border:0;justify-content:center;font-weight:bold;margin-top:0}
+.share-btn .ico{background:rgba(11,27,43,.12);color:#142333}
 .footer{text-align:center;color:#aeb8c1;font-size:11px;line-height:1.9;margin-top:22px;position:relative}
 .footer b{color:var(--gold2);font-weight:600}
 @media(max-width:380px){.card{padding:28px 17px 22px}h1{font-size:27px}}
@@ -39,7 +41,6 @@ a.save .ico{background:rgba(11,27,43,.12);color:#142333}
   </header>
   <div class="rule"></div>
   <p class="tag">يسعدنا تواصلكم معنا — اختر طريقة التواصل المناسبة</p>
-
   <nav class="actions" aria-label="وسائل التواصل">
     <a class="btn" href="https://wa.me/96393331977" target="_blank" rel="noopener">
       <span class="ico">✆</span><span><strong>واتساب المدير العام</strong><small>General Manager · +963 933 319 977</small></span>
@@ -65,6 +66,9 @@ a.save .ico{background:rgba(11,27,43,.12);color:#142333}
     <a class="btn save" href="abraj-contact.vcf" download>
       <span class="ico">＋</span><span><strong>حفظ بيانات Abraj في جهات الاتصال</strong></span>
     </a>
+    <button class="share-btn" type="button" onclick="shareAbrajCard()">
+      <span class="ico">↗</span><span><strong>شارك بطاقة Abraj</strong></span>
+    </button>
   </nav>
   <footer class="footer">
     <b>ABRAJ TRAVEL &amp; TOURISM</b><br>
@@ -73,5 +77,15 @@ a.save .ico{background:rgba(11,27,43,.12);color:#142333}
   </footer>
 </section>
 </main>
+<script>
+async function shareAbrajCard(){
+  const shareData={title:'Abraj Travel & Tourism',text:'تواصل مع Abraj Travel & Tourism عبر بطاقتنا الرقمية:',url:'https://abrajtravel0-oss.github.io/abraj-contact-card/'};
+  if(navigator.share){
+    try{await navigator.share(shareData)}catch(error){if(error.name!=='AbortError') alert('تعذرت المشاركة. يمكنك نسخ رابط البطاقة من شريط العنوان.');}
+  }else{
+    try{await navigator.clipboard.writeText(shareData.url);alert('تم نسخ رابط بطاقة Abraj. يمكنك إرساله إلى أصدقائك.')}catch(error){window.prompt('انسخ رابط بطاقة Abraj:',shareData.url)}
+  }
+}
+</script>
 </body>
 </html>
